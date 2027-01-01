@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b36">
+  <meta name="description" content="Una carta de fin de año, escrita con mucho cariño para Yani.">
+  <meta name="robots" content="noindex">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,300;9..144,400&display=swap" rel="stylesheet">
+  <title>Una carta para Yani</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --night: #111b36;
+      --night-soft: #1c294a;
+      --ink: #25263a;
+      --muted: #5a5c70;
+      --paper: #fffdf8;
+      --paper-deep: #f4f0e9;
+      --lavender: #d8cdf7;
+      --lavender-deep: #66528e;
+      --gold: #f4d57b;
+      --line: #ded9e6;
+      --shadow: 0 24px 65px rgba(17, 27, 54, .12);
+      --hand: "Caveat", cursive;
+      --serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--night);
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .skip-link {
+      position: fixed; z-index: 20; inset: .75rem auto auto .75rem;
+      transform: translateY(-160%); padding: .7rem 1rem; border-radius: .6rem;
+      color: var(--night); background: var(--paper); font-weight: 700;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    :focus-visible { outline: 3px solid #8469c3; outline-offset: 4px; }
+    .intro {
+      position: relative; min-height: 100svh; display: grid; place-items: center;
+      padding: 5rem 1.25rem 6rem; color: var(--paper); isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 47%, rgba(114, 94, 157, .25), transparent 42%),
+        radial-gradient(ellipse at 90% 15%, rgba(219, 203, 247, .09), transparent 30%),
+        var(--night);
+      overflow: hidden;
+    }
+    .intro::before, .intro::after {
+      content: ""; position: absolute; z-index: -1; width: 1px; height: 1px;
+      background: var(--gold); border-radius: 50%; box-shadow: 0 0 12px 3px rgba(244,213,123,.4);
+    }
+    .intro::before { top: 18%; left: 15%; }
+    .intro::after { right: 18%; bottom: 24%; }
+    .intro-inner { width: min(100%, 50rem); text-align: center; }
+    .eyebrow {
+      margin: 0 0 .65rem; color: #d5c9f0; font-size: .76rem; font-weight: 750;
+      letter-spacing: .2em; text-transform: uppercase;
+    }
+    .intro h1 {
+      max-width: 12ch; margin: 0 auto 2.3rem; font: 400 clamp(2.55rem, 7vw, 5.6rem)/1.04 var(--serif);
+      letter-spacing: -.045em; text-wrap: balance;
+    }
+    .envelope-wrap { position: relative; width: min(100%, 24rem); margin: 0 auto 2rem; perspective: 900px; }
+    .envelope {
+      position: relative; width: 100%; aspect-ratio: 1.55; border-radius: .35rem .35rem .65rem .65rem;
+      background: linear-gradient(145deg, #eee8f4, #d4c8e7); box-shadow: 0 26px 60px rgba(0,0,0,.3);
+      transform-style: preserve-3d;
+    }
+    .envelope::before, .envelope::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    }
+    .envelope::before {
+      z-index: 2; background: linear-gradient(145deg, transparent 49.5%, rgba(106,84,135,.17) 50%, transparent 50.6%),
+        linear-gradient(215deg, transparent 49.5%, rgba(106,84,135,.12) 50%, transparent 50.6%);
+    }
+    .envelope::after {
+      z-index: 3; clip-path: polygon(0 0, 100% 0, 50% 57%);
+      background: linear-gradient(150deg, #f8f4fa, #cbbbe0); transform-origin: top center;
+    }
+    .seal {
+      position: absolute; z-index: 4; top: 50%; left: 50%; display: grid; place-items: center;
+      width: 3.2rem; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%,-50%);
+      color: #6b4c31; background: radial-gradient(circle at 35% 30%, #fff0b8, #dcb95e 72%);
+      font: 1.15rem var(--serif); box-shadow: 0 4px 12px rgba(43,31,34,.2);
+    }
+    .letter-peek {
+      position: absolute; z-index: 1; top: 8%; left: 8%; width: 84%; height: 84%; display: grid; place-items: start center;
+      padding: 1.1rem; color: var(--lavender-deep); background: #fffdf9; font: 1.05rem var(--serif);
+    }
+    .intro.is-open .envelope::after { transform: rotateX(180deg); }
+    .intro.is-open .seal { opacity: 0; }
+    .intro.is-open .letter-peek { transform: translateY(-28%); }
+    .open-button {
+      min-height: 3.25rem; padding: .82rem 1.35rem; border: 1px solid rgba(255,255,255,.45);
+      border-radius: 99px; color: var(--night); background: var(--paper); font-weight: 750;
+      cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.16);
+    }
+    .open-button:hover { background: #f2edfa; }
+    .hint { margin: .7rem 0 0; color: #c9c5d7; font-size: .87rem; }
+    .site-nav {
+      position: sticky; top: 0; z-index: 10; display: flex; justify-content: center; gap: .35rem;
+      padding: .65rem 1rem; background: rgba(17,27,54,.94); border-bottom: 1px solid rgba(255,255,255,.13);
+      backdrop-filter: blur(14px);
+    }
+    .site-nav a {
+      min-height: 2.75rem; display: inline-flex; align-items: center; padding: .45rem .9rem;
+      border-radius: 99px; color: #f5f2fc; text-decoration: none; font-size: .93rem;
+    }
+    .site-nav a:hover, .site-nav a:focus-visible { background: rgba(216,205,247,.16); }
+    main { background: var(--paper); }
+    .section { padding: clamp(4rem, 8vw, 7.5rem) 1.25rem; }
+    .section-inner { width: min(100%, 48rem); margin-inline: auto; }
+    .section-kicker {
+      margin: 0 0 .55rem; color: var(--lavender-deep); font-size: .77rem; font-weight: 800;
+      letter-spacing: .17em; text-transform: uppercase;
+    }
+    h2 { margin: 0 0 1.5rem; color: var(--night); font: 400 clamp(2.2rem, 5vw, 3.6rem)/1.08 var(--serif); letter-spacing: -.035em; }
+    .letter-section { background: var(--paper); }
+    .letter-copy { max-width: 42rem; }
+    .letter-copy p { margin: 0 0 1.3rem; }
+    .salutation { color: var(--lavender-deep); font: 1.55rem var(--serif); }
+    .qualities-section { background: #f3f0f8; }
+    .qualities-intro { max-width: 38rem; color: var(--muted); margin: -.4rem 0 1.7rem; }
+    .qualities { list-style: none; display: grid; gap: .75rem; margin: 0; padding: 0; }
+    .quality-button {
+      position: relative; width: 100%; min-height: 4rem; display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.15rem; border: 1px solid #e1dbea; border-radius: .8rem; text-align: left;
+      color: var(--ink); background: rgba(255,255,255,.84); cursor: pointer; line-height: 1.55;
+      transition: border-color .2s ease, background .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .quality-button:hover { border-color: #bcaede; transform: translateY(-1px); }
+    .quality-button[aria-pressed="true"] { border-color: #8d78bc; background: #fff; box-shadow: 0 8px 24px rgba(70,53,112,.12); }
+    .quality-mark { flex: 0 0 1.8rem; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%; color: #5a467e; background: #e7e0f4; font-size: .88rem; }
+    .quality-button[aria-pressed="true"] .quality-mark { color: #513f6d; background: #f7e8ae; }
+    .quality-button.sparkle::after {
+      content: "✦"; position: absolute; right: 1rem; top: .35rem; color: #a47d1e;
+      animation: sparkle .65s ease-out both; pointer-events: none;
+    }
+    @keyframes sparkle { 0% { opacity: 0; transform: translateY(8px) scale(.4) rotate(-30deg); } 45% { opacity: 1; transform: translateY(-5px) scale(1.5) rotate(15deg); } 100% { opacity: 0; transform: translateY(-15px) scale(.7) rotate(35deg); } }
+    .next-section { position: relative; overflow: hidden; background: var(--paper); }
+    .next-card {
+      padding: clamp(1.5rem, 5vw, 3.2rem); border: 1px solid #e8e2ee; border-radius: 1rem;
+      background: linear-gradient(135deg, #fffdf8, #f7f3fb); box-shadow: var(--shadow);
+    }
+    .next-card p { margin: 0 0 1.25rem; }
+    .signoff { margin-top: 2rem !important; color: var(--lavender-deep); font: 1.55rem var(--serif); }
+    footer { padding: 1.5rem 1rem 2rem; color: #d4cee1; text-align: center; background: var(--night); font-size: .87rem; }
+    .reveal { opacity: 1; transform: none; }
+    .has-motion .reveal { opacity: 0; transform: translateY(14px); transition: opacity .65s ease, transform .65s ease; }
+    .has-motion .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: no-preference) {
+      .envelope::after, .seal, .letter-peek { transition: transform .75s cubic-bezier(.2,.7,.2,1), opacity .3s ease; }
+      .intro::before { animation: twinkle 4.5s ease-in-out infinite alternate; }
+      .intro::after { animation: twinkle 5.5s ease-in-out 1s infinite alternate; }
+      @keyframes twinkle { from { opacity: .28; transform: scale(.75); } to { opacity: 1; transform: scale(1.2); } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+    @media (max-width: 38rem) {
+      .site-nav { gap: .05rem; padding-inline: .25rem; }
+      .site-nav a { padding-inline: .55rem; font-size: .8rem; }
+      .section { padding-inline: 1.1rem; }
+      .quality-button { align-items: flex-start; }
+    }
+
+    /* Mejoras visuales */
+    .progress{position:fixed;top:0;left:0;z-index:30;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--lavender),var(--gold))}
+    .sky{position:absolute;inset:0;z-index:-1;pointer-events:none}
+    .sky i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff5d6;opacity:.5}
+    .intro h1{font-weight:300}
+    .envelope{cursor:pointer;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out}
+    .envelope::before{clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);background:linear-gradient(35deg,transparent 49.7%,rgba(106,84,135,.18) 50%,transparent 50.4%),linear-gradient(-35deg,transparent 49.7%,rgba(106,84,135,.18) 50%,transparent 50.4%),linear-gradient(160deg,#e9e0f3,#cfc0e5)}
+    .letter-peek{font:700 1.5rem var(--hand)}
+    .intro.is-open .envelope::after{z-index:0;transition:transform .6s ease,z-index 0s .35s}
+    .intro.is-open .letter-peek{transform:translateY(-48%);transition-delay:.45s}
+    .salutation,.signoff{font:700 2.2rem var(--hand)!important}
+    .letter-copy{background:repeating-linear-gradient(transparent 0 2.4rem,#eee9f3 2.4rem calc(2.4rem + 1px));padding:2rem clamp(1.2rem,5vw,3rem);border-radius:1rem;box-shadow:var(--shadow);border-top:5px solid var(--lavender);line-height:2.4rem}
+    .letter-copy p{margin-bottom:2.4rem}
+    .letter-copy p:last-child{margin-bottom:0}
+    .site-nav a.is-current{background:var(--gold);color:var(--night);font-weight:700}
+    .quality-button{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+    .quality-button:hover{box-shadow:0 12px 28px rgba(70,53,112,.16)}
+    .quality-button[aria-pressed="true"]{background:linear-gradient(110deg,#fff,#fff6d6);border-color:#d9b650}
+    .counter{margin:1.5rem 0 0;text-align:center;font:700 1.6rem var(--hand);color:var(--lavender-deep);min-height:2.7rem}
+    .wish{display:block;margin:2rem auto 0;border:0;background:var(--night);color:var(--paper)}
+    .wish:hover{background:var(--night-soft)}
+    .envelope{transform-style:flat}
+    .float{position:fixed;z-index:25;pointer-events:none;color:#d9a92e;animation:rise 1.8s ease-out forwards}
+    @keyframes rise{to{transform:translate(var(--x),-55vh) rotate(200deg);opacity:0}}
+    .shooting{position:absolute;top:12%;left:70%;width:90px;height:1px;background:linear-gradient(90deg,#fff,transparent);opacity:0;transform:rotate(-30deg);animation:shoot 7s 2s infinite}
+    @keyframes shoot{0%{opacity:0;translate:0 0}3%{opacity:1}12%,100%{opacity:0;translate:-260px 150px}}
+    @media (prefers-reduced-motion:reduce){.shooting,.float{display:none}.envelope,.quality-button{transform:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#carta">Saltar a la carta</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="intro" id="inicio">
+    <div class="sky" aria-hidden="true"><span class="shooting"></span></div>
+    <div class="intro-inner">
+      <p class="eyebrow">Una pequeña pausa para cerrar el año</p>
+      <h1>Hay palabras que merecen quedarse</h1>
+      <div class="envelope-wrap" aria-hidden="true">
+        <div class="envelope">
+          <div class="letter-peek">Para ti, con cariño</div>
+          <span class="seal">Y</span>
+        </div>
+      </div>
+      <button class="open-button" id="open-letter" type="button" aria-controls="carta">Abrir mi carta</button>
+      <p class="hint">Unas palabras para guardar cerquita ✦</p>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="Navegación de la carta">
+    <a href="#carta">Carta</a>
+    <a href="#admiro">Lo que admiro</a>
+    <a href="#proximo">Para el próximo año</a>
+  </nav>
+
+  <main>
+    <section class="section letter-section" id="carta" aria-labelledby="carta-titulo">
+      <div class="section-inner reveal">
+        <p class="section-kicker">Con el corazón</p>
+        <h2 id="carta-titulo">Una carta para ti</h2>
+        <div class="letter-copy">
+          <p class="salutation">Yani,</p>
+          <p>Sé que este año no pasamos por nuestros mejores momentos. Hubo problemas entre nosotras y también nos faltó comunicación. Aun así, quiero agradecerte por haber formado parte de mi vida este año.</p>
+          <p>Eres una persona muy especial para mí, sobre todo fuera del rol. Te admiro mucho: sé que has pasado por cosas difíciles y, aun así, sigues intentando salir adelante. Sé que no es fácil, y valoro mucho esa fuerza que tienes.</p>
+          <p>Te quiero más de lo que puedo explicar con palabras. También quiero recordarte algunas de las cosas que admiro de ti:</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section qualities-section" id="admiro" aria-labelledby="admiro-titulo">
+      <div class="section-inner reveal">
+        <p class="section-kicker">Hay mucho de ti que valoro</p>
+        <h2 id="admiro-titulo">Cosas que admiro de ti</h2>
+        <p class="qualities-intro">Toca cada frase para guardarla. Son cinco.</p>
+        <ul class="qualities">
+          <li><button class="quality-button" type="button" aria-pressed="false"><span class="quality-mark" aria-hidden="true">✧</span><span>Admiro cómo haces sentir bien a las personas que te rodean.</span></button></li>
+          <li><button class="quality-button" type="button" aria-pressed="false"><span class="quality-mark" aria-hidden="true">✧</span><span>Admiro que sigas adelante, incluso cuando las cosas se ponen difíciles.</span></button></li>
+          <li><button class="quality-button" type="button" aria-pressed="false"><span class="quality-mark" aria-hidden="true">✧</span><span>Admiro tu sentido del humor y cómo puedes convertir un día normal en uno más divertido.</span></button></li>
+          <li><button class="quality-button" type="button" aria-pressed="false"><span class="quality-mark" aria-hidden="true">✧</span><span>Admiro que seas tú misma y esa forma tan especial que tienes de ver el mundo.</span></button></li>
+          <li><button class="quality-button" type="button" aria-pressed="false"><span class="quality-mark" aria-hidden="true">✧</span><span>Admiro tu cariño y todos esos pequeños detalles que quizá no notas, pero que significan mucho para mí.</span></button></li>
+        </ul>
+        <p class="counter" aria-live="polite">0 de 5 guardadas</p>
+      </div>
+    </section>
+
+    <section class="section next-section" id="proximo" aria-labelledby="proximo-titulo">
+      <div class="section-inner reveal">
+        <p class="section-kicker">Lo que deseo para ti</p>
+        <h2 id="proximo-titulo">Para el próximo año</h2>
+        <div class="next-card">
+          <p>Espero que el año que viene te traiga momentos que te hagan sentir orgullosa, nuevas razones para ilusionarte y un poco de paz incluso en los días difíciles. Deseo que puedas cumplir tus metas a tu propio ritmo y que tengas cerca a personas que te quieran y te apoyen.</p>
+          <p>También espero que nos regale más risas, conversaciones y recuerdos juntas. Gracias por formar parte de mi vida este año. Me alegra mucho tenerte en ella, y ojalá el próximo año podamos acercarnos más y comunicarnos mejor.</p>
+          <p class="signoff">Con mucho cariño 💛</p>
+        </div>
+        <button class="open-button wish" type="button">Lanzar un deseo ✦</button>
+      </div>
+    </section>
+  </main>
+  <footer>Hecha con cariño, para cerrar el año con palabras bonitas.</footer>
+
+  <script>
+    const openButton = document.querySelector('#open-letter');
+    const intro = document.querySelector('.intro');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    openButton.addEventListener('click', () => {
+      intro.classList.add('is-open');
+      window.setTimeout(() => {
+        document.querySelector('#carta').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+        document.querySelector('#carta-titulo').setAttribute('tabindex', '-1');
+        document.querySelector('#carta-titulo').focus({ preventScroll: true });
+      }, reduceMotion ? 0 : 1600);
+    });
+
+    document.querySelectorAll('.quality-button').forEach((button) => {
+      button.addEventListener('click', () => {
+        const active = button.getAttribute('aria-pressed') !== 'true';
+        button.setAttribute('aria-pressed', String(active));
+        button.classList.remove('sparkle');
+        if (active) {
+          void button.offsetWidth;
+          button.classList.add('sparkle');
+          window.setTimeout(() => button.classList.remove('sparkle'), 700);
+        }
+      });
+    });
+
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('has-motion');
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((section) => observer.observe(section));
+    }
+
+    // Cielo estrellado
+    const sky = document.querySelector('.sky');
+    for (let i = 0; i < 70; i++) {
+      const star = document.createElement('i');
+      star.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--s:${Math.random()*2.5+1}px`;
+      sky.append(star);
+      if (!reduceMotion) star.animate([{opacity:.15},{opacity:.9}], {duration:1500+Math.random()*3000, direction:'alternate', iterations:Infinity});
+    }
+
+    document.querySelector('.envelope').addEventListener('click', () => openButton.click());
+
+    // Inclinación al mover el cursor
+    document.querySelectorAll('.envelope, .quality-button').forEach((el) => {
+      const force = el.classList.contains('envelope') ? 16 : 4;
+      el.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || reduceMotion) return;
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--ry', `${((e.clientX-r.left)/r.width-.5)*force}deg`);
+        el.style.setProperty('--rx', `${(.5-(e.clientY-r.top)/r.height)*force}deg`);
+      });
+      el.addEventListener('pointerleave', () => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); });
+    });
+
+    function burst(x, y, amount) {
+      if (reduceMotion) return;
+      for (let i = 0; i < amount; i++) {
+        const p = document.createElement('span');
+        p.className = 'float';
+        p.setAttribute('aria-hidden', 'true');
+        p.textContent = ['✦','✧','💛','💜'][i % 4];
+        p.style.cssText = `left:${x}px;top:${y}px;--x:${(Math.random()-.5)*300}px;animation-delay:${Math.random()*.35}s;font-size:${.8+Math.random()}rem`;
+        p.addEventListener('animationend', () => p.remove());
+        document.body.append(p);
+      }
+    }
+
+    // Frases guardadas (se recuerdan en este navegador)
+    const cards = [...document.querySelectorAll('.quality-button')];
+    const counter = document.querySelector('.counter');
+    const KEY = 'carta-yani-guardadas';
+    function update() {
+      const saved = cards.map((c) => c.getAttribute('aria-pressed') === 'true');
+      const n = saved.filter(Boolean).length;
+      counter.textContent = n === cards.length ? 'Todo esto eres tú ✦' : `${n} de ${cards.length} guardadas`;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {}
+      return n;
+    }
+    try {
+      JSON.parse(localStorage.getItem(KEY) || '[]').forEach((on, i) => cards[i]?.setAttribute('aria-pressed', String(on === true)));
+    } catch {}
+    update();
+    cards.forEach((c) => c.addEventListener('click', () => {
+      if (update() === cards.length && c.getAttribute('aria-pressed') === 'true') burst(innerWidth/2, innerHeight*.8, 30);
+    }));
+
+    document.querySelector('.wish').addEventListener('click', (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      burst(r.left + r.width/2, r.top, 28);
+      e.currentTarget.textContent = 'Deseo enviado 💛';
+    });
+
+    // Progreso de lectura y sección actual
+    const bar = document.querySelector('.progress');
+    const links = [...document.querySelectorAll('.site-nav a')];
+    function onScroll() {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? scrollY/max : 0})`;
+      const current = links.filter((a) => document.querySelector(a.hash).getBoundingClientRect().top < innerHeight*.4).pop();
+      links.forEach((a) => a.classList.toggle('is-current', a === current));
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>
